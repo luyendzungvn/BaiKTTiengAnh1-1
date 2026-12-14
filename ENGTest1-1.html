@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài kiểm tra tiếng Anh 1 - Online</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f7ff; color: #222; line-height: 1.6; }
+  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+  /* Header */
+  header { background: linear-gradient(135deg, #4a90e2, #2c3e50); color: #fff; padding: 30px; border-radius: 12px; text-align: center; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  header h1 { font-size: 28px; margin-bottom: 8px; }
+  header p { font-size: 16px; opacity: 0.95; }
+
+  /* Tabs / Bộ đề */
+  .tabs { display: flex; gap: 8px; margin-bottom: 25px; flex-wrap: wrap; justify-content: center; }
+  .tab-btn { padding: 12px 24px; border: 2px solid #4a90e2; background: #fff; color: #4a90e2; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.2s; font-size: 15px; }
+  .tab-btn:hover { background: #4a90e2; color: #fff; }
+  .tab-btn.active { background: #4a90e2; color: #fff; box-shadow: 0 2px 8px rgba(74,144,226,0.4); }
+
+  /* Bài thi */
+  .exam-paper { background: #fff; border-radius: 12px; padding: 30px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); display: none; }
+  .exam-paper.active { display: block; }
+
+  .school { text-align: center; font-size: 18px; font-weight: 700; margin-bottom: 6px; color: #2c3e50; }
+  .revision { text-align: center; font-size: 22px; color: #4a90e2; margin-bottom: 12px; font-weight: 700; }
+  .info-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ddd; }
+
+  h2.section { font-size: 18px; color: #2c3e50; margin: 22px 0 12px; padding-left: 10px; border-left: 4px solid #4a90e2; }
+
+  /* Vocabulary */
+  .vocab { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 15px; }
+  .vocab-item { background: #eef4ff; padding: 10px 14px; border-radius: 8px; font-size: 14px; border: 1px solid #cbd8f0; }
+
+  /* Patterns */
+  .patterns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .pattern-item { padding: 8px 12px; background: #fafafa; border-radius: 6px; border: 1px solid #e0e0e0; font-size: 14px; }
+
+  /* Phonics */
+  .phonics { text-align: center; font-size: 20px; font-weight: 700; color: #2c3e50; letter-spacing: 4px; margin-bottom: 10px; }
+
+  /* Exercise boxes */
+  .ex-box { border: 2px solid #e3e8f0; border-radius: 10px; padding: 16px; margin-bottom: 20px; background: #fff; }
+  .ex-box h3 { font-size: 15px; color: #4a90e2; margin-bottom: 12px; font-weight: 700; }
+  .ex-instr { font-size: 13px; color: #555; margin-bottom: 12px; font-style: italic; }
+
+  /* Circle exercises */
+  .circle-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .circle-item { border: 2px solid #dbe6ff; border-radius: 10px; padding: 14px; background: #fbfdff; text-align: center; position: relative; }
+  .circle-item img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; background: #fff; }
+  .circle-item .sentence { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .circle-item .options { display: flex; gap: 10px; justify-content: center; }
+  .circle-item label { font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+  .circle-item input { cursor: pointer; accent-color: #4a90e2; }
+
+  /* Tick/Cross */
+  .tick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .tick-item { border: 2px solid #dbe6ff; border-radius: 10px; padding: 14px; background: #fbfdff; text-align: center; }
+  .tick-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; background: #fff; }
+  .tick-item .word { font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+  .tick-item .ans { display: flex; gap: 12px; justify-content: center; }
+  .tick-item label { font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+  .tick-item input { cursor: pointer; accent-color: #4a90e2; }
+
+  /* Missing letter */
+  .letter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .letter-item { border: 2px solid #dbe6ff; border-radius: 10px; padding: 14px; background: #fbfdff; text-align: center; }
+  .letter-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; background: #fff; }
+  .letter-item .partial { font-size: 16px; font-weight: 700; color: #4a90e2; margin-bottom: 8px; letter-spacing: 2px; }
+  .letter-item input { width: 45px; padding: 6px; font-size: 15px; text-align: center; border: 1px solid #ccc; border-radius: 4px; text-transform: lowercase; }
+
+  /* Read and tick */
+  .read-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .read-item { border: 2px solid #e3e8f0; border-radius: 12px; padding: 22px 16px 18px; background: #fff; text-align: center; }
+  .read-item .icon { font-size: 64px; display: block; margin: 0 auto 14px; }
+  .read-item .sentence { font-size: 17px; font-weight: 600; margin-bottom: 20px; color: #222; line-height: 1.4; }
+  .read-item .opts { display: flex; justify-content: center; gap: 32px; }
+  .read-item label { font-size: 16px; cursor: pointer; display: flex; align-items: center; gap: 8px; color: #444; }
+  .read-item input { cursor: pointer; accent-color: #4a90e2; width: 18px; height: 18px; }
+
+  /* Look and write */
+  .write-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .write-item { border: 2px solid #dbe6ff; border-radius: 10px; padding: 14px; background: #fbfdff; text-align: center; }
+  .write-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; background: #fff; }
+  .write-item .prompt { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+  .write-item input { width: 90%; padding: 6px; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; text-transform: lowercase; }
+
+  /* Write (unscramble) */
+  .scramble-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .scramble-item { border: 2px solid #dbe6ff; border-radius: 10px; padding: 16px; background: #fbfdff; text-align: center; }
+  .scramble-item img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; background: #fff; }
+  .scramble-item .scrambled { font-size: 15px; font-weight: 700; color: #4a90e2; margin-bottom: 8px; letter-spacing: 1px; }
+  .scramble-item input { width: 85%; padding: 6px; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; text-transform: lowercase; }
+
+  /* Word bank */
+  .wordbank { background: #fff9e6; border: 2px dashed #f0c419; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+  .wordbank h3 { font-size: 15px; color: #b7950b; margin-bottom: 10px; }
+  .words { display: flex; flex-wrap: wrap; gap: 10px; }
+  .wordchip { background: #fff; border: 1px solid #e3b505; color: #7a5c00; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+
+  /* Submit */
+  .submit-wrap { text-align: center; margin-top: 25px; }
+  .submit-btn { background: #27ae60; color: #fff; border: none; padding: 14px 40px; font-size: 17px; border-radius: 8px; cursor: pointer; font-weight: 700; box-shadow: 0 3px 10px rgba(39,174,96,0.35); transition: transform 0.1s; }
+  .submit-btn:hover { background: #219a52; transform: translateY(-1px); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* Result */
+  .result { display: none; text-align: center; padding: 30px; background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); margin-top: 25px; }
+  .result.show { display: block; }
+  .score-big { font-size: 48px; font-weight: 800; color: #4a90e2; margin: 15px 0; }
+  .score-msg { font-size: 20px; color: #2c3e50; margin-bottom: 20px; }
+  .detail-list { text-align: left; max-width: 600px; margin: 0 auto; }
+  .detail-item { padding: 8px 12px; border-bottom: 1px solid #eee; font-size: 14px; display: flex; justify-content: space-between; }
+  .detail-item .ok { color: #27ae60; font-weight: 700; }
+  .detail-item .wrong { color: #e74c3c; font-weight: 700; }
+  .btn-retry { margin-top: 20px; padding: 12px 30px; background: #4a90e2; color: #fff; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: 700; }
+  .btn-retry:hover { background: #357abd; }
+
+  /* Placeholder icons (emoji fallback) */
+  .icon { font-size: 42px; display: block; margin: 0 auto 6px; }
+
+  .end-note { text-align: center; margin-top: 18px; font-size: 13px; color: #777; font-style: italic; }
+
+  @media (max-width: 640px) {
+    .container { padding: 12px; }
+    .exam-paper { padding: 16px; }
+    .patterns, .circle-group, .tick-grid, .letter-grid, .write-grid { grid-template-columns: repeat(2, 1fr); }
+    .read-grid, .scramble-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Read and tick (bản đúng đề gốc: câu bên trái, 3 hình a/b/c bên phải) */
+  .read-grid2{display:flex;flex-direction:column;gap:16px}
+  .read-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid #eef1f6;padding-bottom:14px}
+  .read-sentence{font-size:17px;font-weight:600;min-width:210px;color:#222}
+  .read-options{display:flex;gap:14px;flex:1}
+  .read-opt{flex:1;max-width:150px;border:2px solid #dbe6ff;border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;background:#fbfdff;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .read-opt:hover{border-color:#4a90e2;background:#eef4ff}
+  .read-opt:has(input:checked){border-color:#27ae60;background:#eafaf1;box-shadow:0 0 0 2px rgba(39,174,96,.25)}
+  .read-emoji{font-size:52px;line-height:1.2;display:block}
+  .read-opt-label{font-size:13px;color:#666;text-transform:capitalize}
+  .read-tick{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;margin-top:4px}
+  .read-tick input{cursor:pointer;accent-color:#27ae60;width:18px;height:18px}
+  @media(max-width:640px){.read-sentence{min-width:100%}.read-options{flex-wrap:wrap}.read-opt{max-width:110px}}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>TRẦN ĐẠI NGHĨA PRIMARY SCHOOL</h1>
+    <p>Bài kiểm tra tiếng Anh Lớp 1 - Học kỳ 1 (26-27) &nbsp;|&nbsp; Làm bài online</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showExam(1)">Bộ đề 1</button>
+    <button class="tab-btn" onclick="showExam(2)">Bộ đề 2</button>
+    <button class="tab-btn" onclick="showExam(3)">Bộ đề 3</button>
+    <button class="tab-btn" onclick="showExam(4)">Bộ đề 4</button>
+    <button class="tab-btn" onclick="showExam(5)">Bộ đề 5</button>
+  </div>
+
+  <!-- ==================== BỘ ĐỀ 1 ==================== -->
+  <div id="exam-1" class="exam-paper active">
+    <div class="school">Tran Dai Nghia Primary school</div>
+    <div class="info-row"><span>Name: ________________</span><span>Class: ...1/......</span></div>
+    <div class="revision">REVISION 1</div>
+
+    <h2 class="section">I. VOCABULARY</h2>
+    <div class="vocab">
+      <div class="vocab-item"><strong>Unit 1 (B):</strong> ball, bike, Bill, book</div>
+      <div class="vocab-item"><strong>Unit 2 (C):</strong> cake, car, cat, cup</div>
+      <div class="vocab-item"><strong>Unit 3 (A):</strong> apple, bag, can, hat</div>
+      <div class="vocab-item"><strong>Unit 4 (D):</strong> desk, dog, door, duck</div>
+      <div class="vocab-item"><strong>Unit 5 (I):</strong> chicken, chips, fish, milk</div>
+      <div class="vocab-item"><strong>Unit 6 (E):</strong> bell, pen, pencil, red</div>
+      <div class="vocab-item"><strong>Unit 7 (G):</strong> garden, gate, girl, goat</div>
+      <div class="vocab-item"><strong>Unit 8 (H):</strong> hair, hand, head, horse</div>
+    </div>
+
+    <h2 class="section">II. PATTERNS</h2>
+    <div class="patterns">
+      <div class="pattern-item">1. Hi, I'm Bill.</div>
+      <div class="pattern-item">6. I like milk.</div>
+      <div class="pattern-item">2. Bye, Bill.</div>
+      <div class="pattern-item">7. It's a red pen.</div>
+      <div class="pattern-item">3. I have a car.</div>
+      <div class="pattern-item">8. There's a garden.</div>
+      <div class="pattern-item">4. This is my bag.</div>
+      <div class="pattern-item">9. Touch your hair.</div>
+      <div class="pattern-item">5. This is a dog.</div>
+      <div class="pattern-item">10. It's a horse.</div>
+    </div>
+
+    <h2 class="section">III. PHONICS</h2>
+    <div class="phonics">Aa, Bb, Cc, Dd, Ee, Gg, Hh, Ii.</div>
+
+    <h2 class="section">IV. EXERCISE</h2>
+
+    <!-- Ex 1: Circle -->
+    <div class="ex-box">
+      <h3>1. Look, read and circle. There is one example.</h3>
+      <div class="circle-group">
+        <div class="circle-item">
+          <span class="icon">👦</span>
+          <div class="sentence">Hi, I'm Bill / Ba.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q1" value="bill"> Bill</label>
+            <label><input type="radio" name="e1q1" value="ba"> Ba</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🚲</span>
+          <div class="sentence">I have a book / bike.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q2" value="book"> book</label>
+            <label><input type="radio" name="e1q2" value="bike"> bike</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">👜</span>
+          <div class="sentence">This is my bag / hat.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q3" value="bag"> bag</label>
+            <label><input type="radio" name="e1q3" value="hat"> hat</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🐶</span>
+          <div class="sentence">This is a dog / duck.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q4" value="dog"> dog</label>
+            <label><input type="radio" name="e1q4" value="duck"> duck</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🥛</span>
+          <div class="sentence">I like fish / milk.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q5" value="fish"> fish</label>
+            <label><input type="radio" name="e1q5" value="milk"> milk</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🚪</span>
+          <div class="sentence">There's a goat / gate.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q6" value="goat"> goat</label>
+            <label><input type="radio" name="e1q6" value="gate"> gate</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">✏️</span>
+          <div class="sentence">It's a red pencil / pen.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q7" value="pencil"> pencil</label>
+            <label><input type="radio" name="e1q7" value="pen"> pen</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">👋</span>
+          <div class="sentence">Touch your head / hand.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q8" value="head"> head</label>
+            <label><input type="radio" name="e1q8" value="hand"> hand</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ex 2: Tick/Cross -->
+    <div class="ex-box">
+      <h3>2. Put a tick (√) or a cross (x). There is one example.</h3>
+      <div class="tick-grid">
+        <div class="tick-item">
+          <span class="icon">🐕</span>
+          <div class="word">dog</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q1" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q1" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🚪</span>
+          <div class="word">door</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q2" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q2" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">✏️</span>
+          <div class="word">pencil</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q3" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q3" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🍟</span>
+          <div class="word">chips</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q4" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q4" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">👜</span>
+          <div class="word">bag</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q5" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q5" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">👋</span>
+          <div class="word">head</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q6" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q6" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">👧</span>
+          <div class="word">girl</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q7" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q7" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🐟</span>
+          <div class="word">fish</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q8" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q8" value="cross"> ✗</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ex 3: Missing letter -->
+    <div class="ex-box">
+      <h3>3. Look and write the missing letter. There is one example.</h3>
+      <div class="letter-grid">
+        <div class="letter-item">
+          <span class="icon">📖</span>
+          <div class="partial">Book</div>
+          <div>Example</div>
+        </div>
+        <div class="letter-item">
+          <span class="icon">🦆</span>
+          <div class="partial">__uck</div>
+          <input type="text" name="e3q2" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🥛</span>
+          <div class="partial">__ilk</div>
+          <input type="text" name="e3q3" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🔔</span>
+          <div class="partial">__ell</div>
+          <input type="text" name="e3q4" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🌳</span>
+          <div class="partial">__arden</div>
+          <input type="text" name="e3q5" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">👋</span>
+          <div class="partial">__and</div>
+          <input type="text" name="e3q6" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🎩</span>
+          <div class="partial">__at</div>
+          <input type="text" name="e3q7" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🍎</span>
+          <div class="partial">__pple</div>
+          <input type="text" name="e3q8" maxlength="1">
+        </div>
+      </div>
+    </div>
+
+    <!-- Ex 4: Read and tick -->
+    <div class="ex-box">
+      <h3>4. Read and tick. There is one example.</h3>
+      <div class="read-grid2"><div class="read-row"><div class="read-sentence">1. Hi, I'm Bill.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">👧</span><span class="read-opt-label">girl</span><span class="read-tick"><input type="radio" name="e4q1" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">👦</span><span class="read-opt-label">Bill</span><span class="read-tick"><input type="radio" name="e4q1" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🧒</span><span class="read-opt-label">boy</span><span class="read-tick"><input type="radio" name="e4q1" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">2. I have a cup.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🍰</span><span class="read-opt-label">cake</span><span class="read-tick"><input type="radio" name="e4q2" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🐱</span><span class="read-opt-label">cat</span><span class="read-tick"><input type="radio" name="e4q2" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">☕</span><span class="read-opt-label">cup</span><span class="read-tick"><input type="radio" name="e4q2" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">3. This is my bag.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">👜</span><span class="read-opt-label">bag</span><span class="read-tick"><input type="radio" name="e4q3" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🍎</span><span class="read-opt-label">apple</span><span class="read-tick"><input type="radio" name="e4q3" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🎩</span><span class="read-opt-label">hat</span><span class="read-tick"><input type="radio" name="e4q3" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">4. This is a desk.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🐶</span><span class="read-opt-label">dog</span><span class="read-tick"><input type="radio" name="e4q4" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🚪</span><span class="read-opt-label">door</span><span class="read-tick"><input type="radio" name="e4q4" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🪑</span><span class="read-opt-label">desk</span><span class="read-tick"><input type="radio" name="e4q4" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">5. I like milk.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🥛</span><span class="read-opt-label">milk carton</span><span class="read-tick"><input type="radio" name="e4q5" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🍗</span><span class="read-opt-label">chicken</span><span class="read-tick"><input type="radio" name="e4q5" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🐟</span><span class="read-opt-label">fish</span><span class="read-tick"><input type="radio" name="e4q5" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">6. It's a red pencil.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🖊️</span><span class="read-opt-label">pen</span><span class="read-tick"><input type="radio" name="e4q6" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">✏️</span><span class="read-opt-label">pencil</span><span class="read-tick"><input type="radio" name="e4q6" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🔔</span><span class="read-opt-label">bell</span><span class="read-tick"><input type="radio" name="e4q6" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">7. There's a garden.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🌳</span><span class="read-opt-label">garden</span><span class="read-tick"><input type="radio" name="e4q7" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">⛩️</span><span class="read-opt-label">gate</span><span class="read-tick"><input type="radio" name="e4q7" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🐐</span><span class="read-opt-label">goat</span><span class="read-tick"><input type="radio" name="e4q7" value="c"> c</span></label></div></div></div>
+    </div>
+
+    <!-- Ex 5: Look and write -->
+    <div class="ex-box">
+      <h3>5. Look and write. There is one example.</h3>
+      <div class="wordbank">
+        <h3>Word bank:</h3>
+        <div class="words">
+          <span class="wordchip">book</span>
+          <span class="wordchip">chips</span>
+          <span class="wordchip">door</span>
+          <span class="wordchip">hair</span>
+          <span class="wordchip">ball</span>
+          <span class="wordchip">garden</span>
+          <span class="wordchip">dog</span>
+          <span class="wordchip">bell</span>
+        </div>
+      </div>
+      <div class="write-grid">
+        <div class="write-item">
+          <span class="icon">🐕</span>
+          <div class="prompt">① This is a ______.</div>
+          <input type="text" name="e5q1" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🏀</span>
+          <div class="prompt">② I have a ______.</div>
+          <input type="text" name="e5q2" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🍟</span>
+          <div class="prompt">③ I like ______.</div>
+          <input type="text" name="e5q3" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">✏️</span>
+          <div class="prompt">④ It's a red ______.</div>
+          <input type="text" name="e5q4" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🌳</span>
+          <div class="prompt">⑤ There's a ______.</div>
+          <input type="text" name="e5q5" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">👋</span>
+          <div class="prompt">⑥ Touch your ______.</div>
+          <input type="text" name="e5q6" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">👜</span>
+          <div class="prompt">⑦ This is my ______.</div>
+          <input type="text" name="e5q7" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🚪</span>
+          <div class="prompt">⑧ This is a ______.</div>
+          <input type="text" name="e5q8" maxlength="20">
+        </div>
+      </div>
+    </div>
+
+    <!-- Ex 6: Write (unscramble) -->
+    <div class="ex-box">
+      <h3>6. Write. There is one example.</h3>
+      <div class="scramble-grid">
+        <div class="scramble-item">
+          <span class="icon">📖</span>
+          <div class="scrambled">① o-k-b-o</div>
+          <div>Book</div>
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🏀</span>
+          <div class="scrambled">② l-a-b-l</div>
+          <input type="text" name="e6q2" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🚲</span>
+          <div class="scrambled">③ e-k-i-b</div>
+          <input type="text" name="e6q3" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🐎</span>
+          <div class="scrambled">④ e-s-r-o-h</div>
+          <input type="text" name="e6q4" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">👋</span>
+          <div class="scrambled">⑤ d-n-a-h</div>
+          <input type="text" name="e6q5" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">👩</span>
+          <div class="scrambled">⑥ a-d-e-h</div>
+          <input type="text" name="e6q6" maxlength="20">
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button class="submit-btn" onclick="submitExam(1)">Nộp bài & Xem điểm</button>
+    </div>
+    <div class="end-note">... The end ...</div>
+  </div>
+
+  <!-- ==================== BỘ ĐỀ 2 ==================== -->
+  <div id="exam-2" class="exam-paper">
+    <div class="school">Tran Dai Nghia Primary school</div>
+    <div class="info-row"><span>Name: ________________</span><span>Class: ...1/......</span></div>
+    <div class="revision">REVISION 2</div>
+
+    <h2 class="section">I. VOCABULARY</h2>
+    <div class="vocab">
+      <div class="vocab-item"><strong>Unit 1 (B):</strong> ball, bike, Bill, book</div>
+      <div class="vocab-item"><strong>Unit 2 (C):</strong> cake, car, cat, cup</div>
+      <div class="vocab-item"><strong>Unit 3 (A):</strong> apple, bag, can, hat</div>
+      <div class="vocab-item"><strong>Unit 4 (D):</strong> desk, dog, door, duck</div>
+      <div class="vocab-item"><strong>Unit 5 (I):</strong> chicken, chips, fish, milk</div>
+      <div class="vocab-item"><strong>Unit 6 (E):</strong> bell, pen, pencil, red</div>
+      <div class="vocab-item"><strong>Unit 7 (G):</strong> garden, gate, girl, goat</div>
+      <div class="vocab-item"><strong>Unit 8 (H):</strong> hair, hand, head, horse</div>
+    </div>
+
+    <h2 class="section">II. PATTERNS</h2>
+    <div class="patterns">
+      <div class="pattern-item">1. Hi, I'm Bill.</div>
+      <div class="pattern-item">6. I like milk.</div>
+      <div class="pattern-item">2. Bye, Bill.</div>
+      <div class="pattern-item">7. It's a red pen.</div>
+      <div class="pattern-item">3. I have a car.</div>
+      <div class="pattern-item">8. There's a garden.</div>
+      <div class="pattern-item">4. This is my bag.</div>
+      <div class="pattern-item">9. Touch your hair.</div>
+      <div class="pattern-item">5. This is a dog.</div>
+      <div class="pattern-item">10. It's a horse.</div>
+    </div>
+
+    <h2 class="section">III. PHONICS</h2>
+    <div class="phonics">Aa, Bb, Cc, Dd, Ee, Gg, Hh, Ii.</div>
+
+    <h2 class="section">IV. EXERCISE</h2>
+
+    <div class="ex-box">
+      <h3>1. Look, read and circle. There is one example.</h3>
+      <div class="circle-group">
+        <div class="circle-item">
+          <span class="icon">👦</span>
+          <div class="sentence">Hi, I'm Bill / Ben.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q1" value="bill"> Bill</label>
+            <label><input type="radio" name="e1q1" value="ben"> Ben</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🚗</span>
+          <div class="sentence">I have a car / cat.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q2" value="car"> car</label>
+            <label><input type="radio" name="e1q2" value="cat"> cat</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🎂</span>
+          <div class="sentence">This is a cake / cup.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q3" value="cake"> cake</label>
+            <label><input type="radio" name="e1q3" value="cup"> cup</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🐥</span>
+          <div class="sentence">I like chicken / chips.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q4" value="chicken"> chicken</label>
+            <label><input type="radio" name="e1q4" value="chips"> chips</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">📏</span>
+          <div class="sentence">It's a pen / pencil.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q5" value="pen"> pen</label>
+            <label><input type="radio" name="e1q5" value="pencil"> pencil</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🚪</span>
+          <div class="sentence">There's a door / duck.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q6" value="door"> door</label>
+            <label><input type="radio" name="e1q6" value="duck"> duck</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🐐</span>
+          <div class="sentence">This is a goat / girl.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q7" value="goat"> goat</label>
+            <label><input type="radio" name="e1q7" value="girl"> girl</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">👦</span>
+          <div class="sentence">Touch your head / hand.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q8" value="head"> head</label>
+            <label><input type="radio" name="e1q8" value="hand"> hand</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>2. Put a tick (√) or a cross (x). There is one example.</h3>
+      <div class="tick-grid">
+        <div class="tick-item">
+          <span class="icon">🏀</span>
+          <div class="word">ball</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q1" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q1" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">📖</span>
+          <div class="word">book</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q2" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q2" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🏠</span>
+          <div class="word">desk</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q3" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q3" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🐔</span>
+          <div class="word">chicken</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q4" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q4" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🔔</span>
+          <div class="word">bell</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q5" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q5" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🔴</span>
+          <div class="word">red</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q6" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q6" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">👧</span>
+          <div class="word">gate</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q7" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q7" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🐎</span>
+          <div class="word">horse</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q8" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q8" value="cross"> ✗</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>3. Look and write the missing letter. There is one example.</h3>
+      <div class="letter-grid">
+        <div class="letter-item">
+          <span class="icon">🏀</span>
+          <div class="partial">__all</div>
+          <input type="text" name="e3q2" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🚗</span>
+          <div class="partial">__ar</div>
+          <input type="text" name="e3q3" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🥤</span>
+          <div class="partial">__up</div>
+          <input type="text" name="e3q4" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🍎</span>
+          <div class="partial">__pple</div>
+          <input type="text" name="e3q5" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">👜</span>
+          <div class="partial">__ag</div>
+          <input type="text" name="e3q6" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">📏</span>
+          <div class="partial">__en</div>
+          <input type="text" name="e3q7" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🌳</span>
+          <div class="partial">__arden</div>
+          <input type="text" name="e3q8" maxlength="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>4. Read and tick. There is one example.</h3>
+      <div class="read-grid2"><div class="read-row"><div class="read-sentence">1. Hi, I'm Bill.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">👦</span><span class="read-opt-label">Bill</span><span class="read-tick"><input type="radio" name="e4q1" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">👧</span><span class="read-opt-label">girl</span><span class="read-tick"><input type="radio" name="e4q1" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🧒</span><span class="read-opt-label">boy</span><span class="read-tick"><input type="radio" name="e4q1" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">2. I have a cup.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🍰</span><span class="read-opt-label">cake</span><span class="read-tick"><input type="radio" name="e4q2" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">☕</span><span class="read-opt-label">cup</span><span class="read-tick"><input type="radio" name="e4q2" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🐱</span><span class="read-opt-label">cat</span><span class="read-tick"><input type="radio" name="e4q2" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">3. This is my bag.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🍎</span><span class="read-opt-label">apple</span><span class="read-tick"><input type="radio" name="e4q3" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🎩</span><span class="read-opt-label">hat</span><span class="read-tick"><input type="radio" name="e4q3" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">👜</span><span class="read-opt-label">bag</span><span class="read-tick"><input type="radio" name="e4q3" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">4. This is a desk.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🐶</span><span class="read-opt-label">dog</span><span class="read-tick"><input type="radio" name="e4q4" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🪑</span><span class="read-opt-label">desk</span><span class="read-tick"><input type="radio" name="e4q4" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🚪</span><span class="read-opt-label">door</span><span class="read-tick"><input type="radio" name="e4q4" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">5. I like milk.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🍗</span><span class="read-opt-label">chicken</span><span class="read-tick"><input type="radio" name="e4q5" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🐟</span><span class="read-opt-label">fish</span><span class="read-tick"><input type="radio" name="e4q5" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🥛</span><span class="read-opt-label">milk carton</span><span class="read-tick"><input type="radio" name="e4q5" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">6. It's a red pencil.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">✏️</span><span class="read-opt-label">pencil</span><span class="read-tick"><input type="radio" name="e4q6" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🖊️</span><span class="read-opt-label">pen</span><span class="read-tick"><input type="radio" name="e4q6" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🔔</span><span class="read-opt-label">bell</span><span class="read-tick"><input type="radio" name="e4q6" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">7. There's a garden.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">⛩️</span><span class="read-opt-label">gate</span><span class="read-tick"><input type="radio" name="e4q7" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🌳</span><span class="read-opt-label">garden</span><span class="read-tick"><input type="radio" name="e4q7" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🐐</span><span class="read-opt-label">goat</span><span class="read-tick"><input type="radio" name="e4q7" value="c"> c</span></label></div></div></div>
+    </div>
+
+    <div class="ex-box">
+      <h3>5. Look and write. There is one example.</h3>
+      <div class="wordbank">
+        <h3>Word bank:</h3>
+        <div class="words">
+          <span class="wordchip">book</span>
+          <span class="wordchip">chips</span>
+          <span class="wordchip">door</span>
+          <span class="wordchip">hair</span>
+          <span class="wordchip">ball</span>
+          <span class="wordchip">garden</span>
+          <span class="wordchip">dog</span>
+          <span class="wordchip">bell</span>
+        </div>
+      </div>
+      <div class="write-grid">
+        <div class="write-item">
+          <span class="icon">🐶</span>
+          <div class="prompt">① This is a ______.</div>
+          <input type="text" name="e5q1" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🏀</span>
+          <div class="prompt">② I have a ______.</div>
+          <input type="text" name="e5q2" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🍟</span>
+          <div class="prompt">③ I like ______.</div>
+          <input type="text" name="e5q3" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">✏️</span>
+          <div class="prompt">④ It's a red ______.</div>
+          <input type="text" name="e5q4" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🌳</span>
+          <div class="prompt">⑤ There's a ______.</div>
+          <input type="text" name="e5q5" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">👋</span>
+          <div class="prompt">⑥ Touch your ______.</div>
+          <input type="text" name="e5q6" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">👜</span>
+          <div class="prompt">⑦ This is my ______.</div>
+          <input type="text" name="e5q7" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🚪</span>
+          <div class="prompt">⑧ This is a ______.</div>
+          <input type="text" name="e5q8" maxlength="20">
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>6. Write. There is one example.</h3>
+      <div class="scramble-grid">
+        <div class="scramble-item">
+          <span class="icon">📖</span>
+          <div class="scrambled">① o-k-b-o</div>
+          <div>Book</div>
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🚗</span>
+          <div class="scrambled">② c-a-r</div>
+          <input type="text" name="e6q2" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🐱</span>
+          <div class="scrambled">③ c-a-t</div>
+          <input type="text" name="e6q3" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🐴</span>
+          <div class="scrambled">④ h-o-r-s-e</div>
+          <input type="text" name="e6q4" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">👋</span>
+          <div class="scrambled">⑤ h-a-n-d</div>
+          <input type="text" name="e6q5" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">👩</span>
+          <div class="scrambled">⑥ g-i-r-l</div>
+          <input type="text" name="e6q6" maxlength="20">
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button class="submit-btn" onclick="submitExam(2)">Nộp bài & Xem điểm</button>
+    </div>
+    <div class="end-note">... The end ...</div>
+  </div>
+
+  <!-- ==================== BỘ ĐỀ 3 ==================== -->
+  <div id="exam-3" class="exam-paper">
+    <div class="school">Tran Dai Nghia Primary school</div>
+    <div class="info-row"><span>Name: ________________</span><span>Class: ...1/......</span></div>
+    <div class="revision">REVISION 3</div>
+
+    <h2 class="section">I. VOCABULARY</h2>
+    <div class="vocab">
+      <div class="vocab-item"><strong>Unit 1 (B):</strong> ball, bike, Bill, book</div>
+      <div class="vocab-item"><strong>Unit 2 (C):</strong> cake, car, cat, cup</div>
+      <div class="vocab-item"><strong>Unit 3 (A):</strong> apple, bag, can, hat</div>
+      <div class="vocab-item"><strong>Unit 4 (D):</strong> desk, dog, door, duck</div>
+      <div class="vocab-item"><strong>Unit 5 (I):</strong> chicken, chips, fish, milk</div>
+      <div class="vocab-item"><strong>Unit 6 (E):</strong> bell, pen, pencil, red</div>
+      <div class="vocab-item"><strong>Unit 7 (G):</strong> garden, gate, girl, goat</div>
+      <div class="vocab-item"><strong>Unit 8 (H):</strong> hair, hand, head, horse</div>
+    </div>
+
+    <h2 class="section">II. PATTERNS</h2>
+    <div class="patterns">
+      <div class="pattern-item">1. Hi, I'm Bill.</div>
+      <div class="pattern-item">6. I like milk.</div>
+      <div class="pattern-item">2. Bye, Bill.</div>
+      <div class="pattern-item">7. It's a red pen.</div>
+      <div class="pattern-item">3. I have a car.</div>
+      <div class="pattern-item">8. There's a garden.</div>
+      <div class="pattern-item">4. This is my bag.</div>
+      <div class="pattern-item">9. Touch your hair.</div>
+      <div class="pattern-item">5. This is a dog.</div>
+      <div class="pattern-item">10. It's a horse.</div>
+    </div>
+
+    <h2 class="section">III. PHONICS</h2>
+    <div class="phonics">Aa, Bb, Cc, Dd, Ee, Gg, Hh, Ii.</div>
+
+    <h2 class="section">IV. EXERCISE</h2>
+
+    <div class="ex-box">
+      <h3>1. Look, read and circle. There is one example.</h3>
+      <div class="circle-group">
+        <div class="circle-item">
+          <span class="icon">👦</span>
+          <div class="sentence">Hi, I'm Bill / Bob.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q1" value="bill"> Bill</label>
+            <label><input type="radio" name="e1q1" value="bob"> Bob</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🚲</span>
+          <div class="sentence">I have a book / bike.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q2" value="book"> book</label>
+            <label><input type="radio" name="e1q2" value="bike"> bike</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🎂</span>
+          <div class="sentence">This is a cake / cat.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q3" value="cake"> cake</label>
+            <label><input type="radio" name="e1q3" value="cat"> cat</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🥛</span>
+          <div class="sentence">I like fish / milk.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q4" value="fish"> fish</label>
+            <label><input type="radio" name="e1q4" value="milk"> milk</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">📏</span>
+          <div class="sentence">It's a pen / pencil.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q5" value="pen"> pen</label>
+            <label><input type="radio" name="e1q5" value="pencil"> pencil</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🚪</span>
+          <div class="sentence">There's a door / duck.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q6" value="door"> door</label>
+            <label><input type="radio" name="e1q6" value="duck"> duck</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🐐</span>
+          <div class="sentence">This is a goat / gate.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q7" value="goat"> goat</label>
+            <label><input type="radio" name="e1q7" value="gate"> gate</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">👦</span>
+          <div class="sentence">Touch your head / hair.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q8" value="head"> head</label>
+            <label><input type="radio" name="e1q8" value="hair"> hair</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>2. Put a tick (√) or a cross (x). There is one example.</h3>
+      <div class="tick-grid">
+        <div class="tick-item">
+          <span class="icon">🐕</span>
+          <div class="word">dog</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q1" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q1" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🚪</span>
+          <div class="word">duck</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q2" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q2" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">✏️</span>
+          <div class="word">pen</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q3" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q3" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🥛</span>
+          <div class="word">milk</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q4" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q4" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">👜</span>
+          <div class="word">bag</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q5" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q5" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">👋</span>
+          <div class="word">hand</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q6" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q6" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">👧</span>
+          <div class="word">girl</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q7" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q7" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🐟</span>
+          <div class="word">goat</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q8" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q8" value="cross"> ✗</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>3. Look and write the missing letter. There is one example.</h3>
+      <div class="letter-grid">
+        <div class="letter-item">
+          <span class="icon">🚲</span>
+          <div class="partial">__ike</div>
+          <input type="text" name="e3q2" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🐱</span>
+          <div class="partial">__at</div>
+          <input type="text" name="e3q3" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🥤</span>
+          <div class="partial">__up</div>
+          <input type="text" name="e3q4" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">📖</span>
+          <div class="partial">__ook</div>
+          <input type="text" name="e3q5" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">👜</span>
+          <div class="partial">__ag</div>
+          <input type="text" name="e3q6" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🎩</span>
+          <div class="partial">__at</div>
+          <input type="text" name="e3q7" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🐴</span>
+          <div class="partial">__orse</div>
+          <input type="text" name="e3q8" maxlength="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>4. Read and tick. There is one example.</h3>
+      <div class="read-grid2"><div class="read-row"><div class="read-sentence">1. Hi, I'm Bill.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">👧</span><span class="read-opt-label">girl</span><span class="read-tick"><input type="radio" name="e4q1" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🧒</span><span class="read-opt-label">boy</span><span class="read-tick"><input type="radio" name="e4q1" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">👦</span><span class="read-opt-label">Bill</span><span class="read-tick"><input type="radio" name="e4q1" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">2. I have a cup.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">☕</span><span class="read-opt-label">cup</span><span class="read-tick"><input type="radio" name="e4q2" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🍰</span><span class="read-opt-label">cake</span><span class="read-tick"><input type="radio" name="e4q2" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🐱</span><span class="read-opt-label">cat</span><span class="read-tick"><input type="radio" name="e4q2" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">3. This is my bag.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🍎</span><span class="read-opt-label">apple</span><span class="read-tick"><input type="radio" name="e4q3" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">👜</span><span class="read-opt-label">bag</span><span class="read-tick"><input type="radio" name="e4q3" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🎩</span><span class="read-opt-label">hat</span><span class="read-tick"><input type="radio" name="e4q3" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">4. This is a desk.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🐶</span><span class="read-opt-label">dog</span><span class="read-tick"><input type="radio" name="e4q4" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🪑</span><span class="read-opt-label">desk</span><span class="read-tick"><input type="radio" name="e4q4" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🚪</span><span class="read-opt-label">door</span><span class="read-tick"><input type="radio" name="e4q4" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">5. I like milk.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🥛</span><span class="read-opt-label">milk carton</span><span class="read-tick"><input type="radio" name="e4q5" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🍗</span><span class="read-opt-label">chicken</span><span class="read-tick"><input type="radio" name="e4q5" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🐟</span><span class="read-opt-label">fish</span><span class="read-tick"><input type="radio" name="e4q5" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">6. It's a red pencil.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🖊️</span><span class="read-opt-label">pen</span><span class="read-tick"><input type="radio" name="e4q6" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🔔</span><span class="read-opt-label">bell</span><span class="read-tick"><input type="radio" name="e4q6" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">✏️</span><span class="read-opt-label">pencil</span><span class="read-tick"><input type="radio" name="e4q6" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">7. There's a garden.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">⛩️</span><span class="read-opt-label">gate</span><span class="read-tick"><input type="radio" name="e4q7" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🐐</span><span class="read-opt-label">goat</span><span class="read-tick"><input type="radio" name="e4q7" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🌳</span><span class="read-opt-label">garden</span><span class="read-tick"><input type="radio" name="e4q7" value="c"> c</span></label></div></div></div>
+    </div>
+
+    <div class="ex-box">
+      <h3>5. Look and write. There is one example.</h3>
+      <div class="wordbank">
+        <h3>Word bank:</h3>
+        <div class="words">
+          <span class="wordchip">book</span>
+          <span class="wordchip">chips</span>
+          <span class="wordchip">door</span>
+          <span class="wordchip">hair</span>
+          <span class="wordchip">ball</span>
+          <span class="wordchip">garden</span>
+          <span class="wordchip">dog</span>
+          <span class="wordchip">bell</span>
+        </div>
+      </div>
+      <div class="write-grid">
+        <div class="write-item">
+          <span class="icon">🏀</span>
+          <div class="prompt">① This is a ______.</div>
+          <input type="text" name="e5q1" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🏀</span>
+          <div class="prompt">② I have a ______.</div>
+          <input type="text" name="e5q2" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🍟</span>
+          <div class="prompt">③ I like ______.</div>
+          <input type="text" name="e5q3" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">✏️</span>
+          <div class="prompt">④ It's a red ______.</div>
+          <input type="text" name="e5q4" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🌳</span>
+          <div class="prompt">⑤ There's a ______.</div>
+          <input type="text" name="e5q5" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">👋</span>
+          <div class="prompt">⑥ Touch your ______.</div>
+          <input type="text" name="e5q6" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">👜</span>
+          <div class="prompt">⑦ This is my ______.</div>
+          <input type="text" name="e5q7" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🚪</span>
+          <div class="prompt">⑧ This is a ______.</div>
+          <input type="text" name="e5q8" maxlength="20">
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>6. Write. There is one example.</h3>
+      <div class="scramble-grid">
+        <div class="scramble-item">
+          <span class="icon">📖</span>
+          <div class="scrambled">① o-k-b-o</div>
+          <div>Book</div>
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🚲</span>
+          <div class="scrambled">② b-i-k-e</div>
+          <input type="text" name="e6q2" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🐱</span>
+          <div class="scrambled">③ c-a-t</div>
+          <input type="text" name="e6q3" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🐶</span>
+          <div class="scrambled">④ d-o-g</div>
+          <input type="text" name="e6q4" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">👋</span>
+          <div class="scrambled">⑤ h-a-n-d</div>
+          <input type="text" name="e6q5" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">👩</span>
+          <div class="scrambled">⑥ h-a-i-r</div>
+          <input type="text" name="e6q6" maxlength="20">
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button class="submit-btn" onclick="submitExam(3)">Nộp bài & Xem điểm</button>
+    </div>
+    <div class="end-note">... The end ...</div>
+  </div>
+
+  <!-- ==================== BỘ ĐỀ 4 ==================== -->
+  <div id="exam-4" class="exam-paper">
+    <div class="school">Tran Dai Nghia Primary school</div>
+    <div class="info-row"><span>Name: ________________</span><span>Class: ...1/......</span></div>
+    <div class="revision">REVISION 4</div>
+
+    <h2 class="section">I. VOCABULARY</h2>
+    <div class="vocab">
+      <div class="vocab-item"><strong>Unit 1 (B):</strong> ball, bike, Bill, book</div>
+      <div class="vocab-item"><strong>Unit 2 (C):</strong> cake, car, cat, cup</div>
+      <div class="vocab-item"><strong>Unit 3 (A):</strong> apple, bag, can, hat</div>
+      <div class="vocab-item"><strong>Unit 4 (D):</strong> desk, dog, door, duck</div>
+      <div class="vocab-item"><strong>Unit 5 (I):</strong> chicken, chips, fish, milk</div>
+      <div class="vocab-item"><strong>Unit 6 (E):</strong> bell, pen, pencil, red</div>
+      <div class="vocab-item"><strong>Unit 7 (G):</strong> garden, gate, girl, goat</div>
+      <div class="vocab-item"><strong>Unit 8 (H):</strong> hair, hand, head, horse</div>
+    </div>
+
+    <h2 class="section">II. PATTERNS</h2>
+    <div class="patterns">
+      <div class="pattern-item">1. Hi, I'm Bill.</div>
+      <div class="pattern-item">6. I like milk.</div>
+      <div class="pattern-item">2. Bye, Bill.</div>
+      <div class="pattern-item">7. It's a red pen.</div>
+      <div class="pattern-item">3. I have a car.</div>
+      <div class="pattern-item">8. There's a garden.</div>
+      <div class="pattern-item">4. This is my bag.</div>
+      <div class="pattern-item">9. Touch your hair.</div>
+      <div class="pattern-item">5. This is a dog.</div>
+      <div class="pattern-item">10. It's a horse.</div>
+    </div>
+
+    <h2 class="section">III. PHONICS</h2>
+    <div class="phonics">Aa, Bb, Cc, Dd, Ee, Gg, Hh, Ii.</div>
+
+    <h2 class="section">IV. EXERCISE</h2>
+
+    <div class="ex-box">
+      <h3>1. Look, read and circle. There is one example.</h3>
+      <div class="circle-group">
+        <div class="circle-item">
+          <span class="icon">👦</span>
+          <div class="sentence">Hi, I'm Bill / Ben.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q1" value="bill"> Bill</label>
+            <label><input type="radio" name="e1q1" value="ben"> Ben</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🚗</span>
+          <div class="sentence">I have a car / cat.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q2" value="car"> car</label>
+            <label><input type="radio" name="e1q2" value="cat"> cat</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🎂</span>
+          <div class="sentence">This is a cake / cup.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q3" value="cake"> cake</label>
+            <label><input type="radio" name="e1q3" value="cup"> cup</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🐥</span>
+          <div class="sentence">I like chicken / fish.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q4" value="chicken"> chicken</label>
+            <label><input type="radio" name="e1q4" value="fish"> fish</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">📏</span>
+          <div class="sentence">It's a pen / pencil.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q5" value="pen"> pen</label>
+            <label><input type="radio" name="e1q5" value="pencil"> pencil</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🚪</span>
+          <div class="sentence">There's a door / duck.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q6" value="door"> door</label>
+            <label><input type="radio" name="e1q6" value="duck"> duck</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🐐</span>
+          <div class="sentence">This is a goat / girl.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q7" value="goat"> goat</label>
+            <label><input type="radio" name="e1q7" value="girl"> girl</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">👦</span>
+          <div class="sentence">Touch your head / hand.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q8" value="head"> head</label>
+            <label><input type="radio" name="e1q8" value="hand"> hand</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>2. Put a tick (√) or a cross (x). There is one example.</h3>
+      <div class="tick-grid">
+        <div class="tick-item">
+          <span class="icon">🏀</span>
+          <div class="word">ball</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q1" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q1" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">📖</span>
+          <div class="word">book</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q2" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q2" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🏠</span>
+          <div class="word">desk</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q3" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q3" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🐔</span>
+          <div class="word">chicken</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q4" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q4" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🔔</span>
+          <div class="word">bell</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q5" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q5" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🔴</span>
+          <div class="word">red</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q6" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q6" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">👧</span>
+          <div class="word">gate</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q7" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q7" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🐎</span>
+          <div class="word">horse</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q8" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q8" value="cross"> ✗</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>3. Look and write the missing letter. There is one example.</h3>
+      <div class="letter-grid">
+        <div class="letter-item">
+          <span class="icon">🏀</span>
+          <div class="partial">__all</div>
+          <input type="text" name="e3q2" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🚗</span>
+          <div class="partial">__ar</div>
+          <input type="text" name="e3q3" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🥤</span>
+          <div class="partial">__up</div>
+          <input type="text" name="e3q4" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🍎</span>
+          <div class="partial">__pple</div>
+          <input type="text" name="e3q5" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">👜</span>
+          <div class="partial">__ag</div>
+          <input type="text" name="e3q6" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">📏</span>
+          <div class="partial">__en</div>
+          <input type="text" name="e3q7" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🌳</span>
+          <div class="partial">__arden</div>
+          <input type="text" name="e3q8" maxlength="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>4. Read and tick. There is one example.</h3>
+      <div class="read-grid2"><div class="read-row"><div class="read-sentence">1. Hi, I'm Bill.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">👧</span><span class="read-opt-label">girl</span><span class="read-tick"><input type="radio" name="e4q1" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">👦</span><span class="read-opt-label">Bill</span><span class="read-tick"><input type="radio" name="e4q1" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🧒</span><span class="read-opt-label">boy</span><span class="read-tick"><input type="radio" name="e4q1" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">2. I have a cup.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">☕</span><span class="read-opt-label">cup</span><span class="read-tick"><input type="radio" name="e4q2" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🍰</span><span class="read-opt-label">cake</span><span class="read-tick"><input type="radio" name="e4q2" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🐱</span><span class="read-opt-label">cat</span><span class="read-tick"><input type="radio" name="e4q2" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">3. This is my bag.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🍎</span><span class="read-opt-label">apple</span><span class="read-tick"><input type="radio" name="e4q3" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🎩</span><span class="read-opt-label">hat</span><span class="read-tick"><input type="radio" name="e4q3" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">👜</span><span class="read-opt-label">bag</span><span class="read-tick"><input type="radio" name="e4q3" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">4. This is a desk.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🪑</span><span class="read-opt-label">desk</span><span class="read-tick"><input type="radio" name="e4q4" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🐶</span><span class="read-opt-label">dog</span><span class="read-tick"><input type="radio" name="e4q4" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🚪</span><span class="read-opt-label">door</span><span class="read-tick"><input type="radio" name="e4q4" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">5. I like milk.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🍗</span><span class="read-opt-label">chicken</span><span class="read-tick"><input type="radio" name="e4q5" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🐟</span><span class="read-opt-label">fish</span><span class="read-tick"><input type="radio" name="e4q5" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🥛</span><span class="read-opt-label">milk carton</span><span class="read-tick"><input type="radio" name="e4q5" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">6. It's a red pencil.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🖊️</span><span class="read-opt-label">pen</span><span class="read-tick"><input type="radio" name="e4q6" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">✏️</span><span class="read-opt-label">pencil</span><span class="read-tick"><input type="radio" name="e4q6" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🔔</span><span class="read-opt-label">bell</span><span class="read-tick"><input type="radio" name="e4q6" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">7. There's a garden.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">⛩️</span><span class="read-opt-label">gate</span><span class="read-tick"><input type="radio" name="e4q7" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🌳</span><span class="read-opt-label">garden</span><span class="read-tick"><input type="radio" name="e4q7" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🐐</span><span class="read-opt-label">goat</span><span class="read-tick"><input type="radio" name="e4q7" value="c"> c</span></label></div></div></div>
+    </div>
+
+    <div class="ex-box">
+      <h3>5. Look and write. There is one example.</h3>
+      <div class="wordbank">
+        <h3>Word bank:</h3>
+        <div class="words">
+          <span class="wordchip">book</span>
+          <span class="wordchip">chips</span>
+          <span class="wordchip">door</span>
+          <span class="wordchip">hair</span>
+          <span class="wordchip">ball</span>
+          <span class="wordchip">garden</span>
+          <span class="wordchip">dog</span>
+          <span class="wordchip">bell</span>
+        </div>
+      </div>
+      <div class="write-grid">
+        <div class="write-item">
+          <span class="icon">🐶</span>
+          <div class="prompt">① This is a ______.</div>
+          <input type="text" name="e5q1" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🏀</span>
+          <div class="prompt">② I have a ______.</div>
+          <input type="text" name="e5q2" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🍟</span>
+          <div class="prompt">③ I like ______.</div>
+          <input type="text" name="e5q3" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">✏️</span>
+          <div class="prompt">④ It's a red ______.</div>
+          <input type="text" name="e5q4" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🌳</span>
+          <div class="prompt">⑤ There's a ______.</div>
+          <input type="text" name="e5q5" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">👋</span>
+          <div class="prompt">⑥ Touch your ______.</div>
+          <input type="text" name="e5q6" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">👜</span>
+          <div class="prompt">⑦ This is my ______.</div>
+          <input type="text" name="e5q7" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🚪</span>
+          <div class="prompt">⑧ This is a ______.</div>
+          <input type="text" name="e5q8" maxlength="20">
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>6. Write. There is one example.</h3>
+      <div class="scramble-grid">
+        <div class="scramble-item">
+          <span class="icon">📖</span>
+          <div class="scrambled">① o-k-b-o</div>
+          <div>Book</div>
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🚗</span>
+          <div class="scrambled">② c-a-r</div>
+          <input type="text" name="e6q2" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🐱</span>
+          <div class="scrambled">③ c-a-t</div>
+          <input type="text" name="e6q3" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🐴</span>
+          <div class="scrambled">④ h-o-r-s-e</div>
+          <input type="text" name="e6q4" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">👋</span>
+          <div class="scrambled">⑤ h-a-n-d</div>
+          <input type="text" name="e6q5" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">👩</span>
+          <div class="scrambled">⑥ g-i-r-l</div>
+          <input type="text" name="e6q6" maxlength="20">
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button class="submit-btn" onclick="submitExam(4)">Nộp bài & Xem điểm</button>
+    </div>
+    <div class="end-note">... The end ...</div>
+  </div>
+
+  <!-- ==================== BỘ ĐỀ 5 ==================== -->
+  <div id="exam-5" class="exam-paper">
+    <div class="school">Tran Dai Nghia Primary school</div>
+    <div class="info-row"><span>Name: ________________</span><span>Class: ...1/......</span></div>
+    <div class="revision">REVISION 5</div>
+
+    <h2 class="section">I. VOCABULARY</h2>
+    <div class="vocab">
+      <div class="vocab-item"><strong>Unit 1 (B):</strong> ball, bike, Bill, book</div>
+      <div class="vocab-item"><strong>Unit 2 (C):</strong> cake, car, cat, cup</div>
+      <div class="vocab-item"><strong>Unit 3 (A):</strong> apple, bag, can, hat</div>
+      <div class="vocab-item"><strong>Unit 4 (D):</strong> desk, dog, door, duck</div>
+      <div class="vocab-item"><strong>Unit 5 (I):</strong> chicken, chips, fish, milk</div>
+      <div class="vocab-item"><strong>Unit 6 (E):</strong> bell, pen, pencil, red</div>
+      <div class="vocab-item"><strong>Unit 7 (G):</strong> garden, gate, girl, goat</div>
+      <div class="vocab-item"><strong>Unit 8 (H):</strong> hair, hand, head, horse</div>
+    </div>
+
+    <h2 class="section">II. PATTERNS</h2>
+    <div class="patterns">
+      <div class="pattern-item">1. Hi, I'm Bill.</div>
+      <div class="pattern-item">6. I like milk.</div>
+      <div class="pattern-item">2. Bye, Bill.</div>
+      <div class="pattern-item">7. It's a red pen.</div>
+      <div class="pattern-item">3. I have a car.</div>
+      <div class="pattern-item">8. There's a garden.</div>
+      <div class="pattern-item">4. This is my bag.</div>
+      <div class="pattern-item">9. Touch your hair.</div>
+      <div class="pattern-item">5. This is a dog.</div>
+      <div class="pattern-item">10. It's a horse.</div>
+    </div>
+
+    <h2 class="section">III. PHONICS</h2>
+    <div class="phonics">Aa, Bb, Cc, Dd, Ee, Gg, Hh, Ii.</div>
+
+    <h2 class="section">IV. EXERCISE</h2>
+
+    <div class="ex-box">
+      <h3>1. Look, read and circle. There is one example.</h3>
+      <div class="circle-group">
+        <div class="circle-item">
+          <span class="icon">👦</span>
+          <div class="sentence">Hi, I'm Bill / Bob.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q1" value="bill"> Bill</label>
+            <label><input type="radio" name="e1q1" value="bob"> Bob</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🚲</span>
+          <div class="sentence">I have a book / bike.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q2" value="book"> book</label>
+            <label><input type="radio" name="e1q2" value="bike"> bike</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🎂</span>
+          <div class="sentence">This is a cake / cat.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q3" value="cake"> cake</label>
+            <label><input type="radio" name="e1q3" value="cat"> cat</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🥛</span>
+          <div class="sentence">I like fish / milk.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q4" value="fish"> fish</label>
+            <label><input type="radio" name="e1q4" value="milk"> milk</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">📏</span>
+          <div class="sentence">It's a pen / pencil.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q5" value="pen"> pen</label>
+            <label><input type="radio" name="e1q5" value="pencil"> pencil</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🚪</span>
+          <div class="sentence">There's a door / duck.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q6" value="door"> door</label>
+            <label><input type="radio" name="e1q6" value="duck"> duck</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">🐐</span>
+          <div class="sentence">This is a goat / gate.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q7" value="goat"> goat</label>
+            <label><input type="radio" name="e1q7" value="gate"> gate</label>
+          </div>
+        </div>
+        <div class="circle-item">
+          <span class="icon">👦</span>
+          <div class="sentence">Touch your head / hair.</div>
+          <div class="options">
+            <label><input type="radio" name="e1q8" value="head"> head</label>
+            <label><input type="radio" name="e1q8" value="hair"> hair</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>2. Put a tick (√) or a cross (x). There is one example.</h3>
+      <div class="tick-grid">
+        <div class="tick-item">
+          <span class="icon">🐕</span>
+          <div class="word">dog</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q1" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q1" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🚪</span>
+          <div class="word">duck</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q2" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q2" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">✏️</span>
+          <div class="word">pen</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q3" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q3" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🥛</span>
+          <div class="word">milk</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q4" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q4" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">👜</span>
+          <div class="word">bag</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q5" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q5" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">👋</span>
+          <div class="word">hand</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q6" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q6" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">👧</span>
+          <div class="word">girl</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q7" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q7" value="cross"> ✗</label>
+          </div>
+        </div>
+        <div class="tick-item">
+          <span class="icon">🐟</span>
+          <div class="word">goat</div>
+          <div class="ans">
+            <label><input type="radio" name="e2q8" value="ok"> ✓</label>
+            <label><input type="radio" name="e2q8" value="cross"> ✗</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>3. Look and write the missing letter. There is one example.</h3>
+      <div class="letter-grid">
+        <div class="letter-item">
+          <span class="icon">🚲</span>
+          <div class="partial">__ike</div>
+          <input type="text" name="e3q2" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🐱</span>
+          <div class="partial">__at</div>
+          <input type="text" name="e3q3" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🥤</span>
+          <div class="partial">__up</div>
+          <input type="text" name="e3q4" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">📖</span>
+          <div class="partial">__ook</div>
+          <input type="text" name="e3q5" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">👜</span>
+          <div class="partial">__ag</div>
+          <input type="text" name="e3q6" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🎩</span>
+          <div class="partial">__at</div>
+          <input type="text" name="e3q7" maxlength="1">
+        </div>
+        <div class="letter-item">
+          <span class="icon">🐴</span>
+          <div class="partial">__orse</div>
+          <input type="text" name="e3q8" maxlength="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>4. Read and tick. There is one example.</h3>
+      <div class="read-grid2"><div class="read-row"><div class="read-sentence">1. Hi, I'm Bill.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">👦</span><span class="read-opt-label">Bill</span><span class="read-tick"><input type="radio" name="e4q1" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">👧</span><span class="read-opt-label">girl</span><span class="read-tick"><input type="radio" name="e4q1" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🧒</span><span class="read-opt-label">boy</span><span class="read-tick"><input type="radio" name="e4q1" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">2. I have a cup.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🍰</span><span class="read-opt-label">cake</span><span class="read-tick"><input type="radio" name="e4q2" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🐱</span><span class="read-opt-label">cat</span><span class="read-tick"><input type="radio" name="e4q2" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">☕</span><span class="read-opt-label">cup</span><span class="read-tick"><input type="radio" name="e4q2" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">3. This is my bag.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🍎</span><span class="read-opt-label">apple</span><span class="read-tick"><input type="radio" name="e4q3" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">👜</span><span class="read-opt-label">bag</span><span class="read-tick"><input type="radio" name="e4q3" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🎩</span><span class="read-opt-label">hat</span><span class="read-tick"><input type="radio" name="e4q3" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">4. This is a desk.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🐶</span><span class="read-opt-label">dog</span><span class="read-tick"><input type="radio" name="e4q4" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🚪</span><span class="read-opt-label">door</span><span class="read-tick"><input type="radio" name="e4q4" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🪑</span><span class="read-opt-label">desk</span><span class="read-tick"><input type="radio" name="e4q4" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">5. I like milk.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🍗</span><span class="read-opt-label">chicken</span><span class="read-tick"><input type="radio" name="e4q5" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🥛</span><span class="read-opt-label">milk carton</span><span class="read-tick"><input type="radio" name="e4q5" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🐟</span><span class="read-opt-label">fish</span><span class="read-tick"><input type="radio" name="e4q5" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">6. It's a red pencil.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">✏️</span><span class="read-opt-label">pencil</span><span class="read-tick"><input type="radio" name="e4q6" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">🖊️</span><span class="read-opt-label">pen</span><span class="read-tick"><input type="radio" name="e4q6" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🔔</span><span class="read-opt-label">bell</span><span class="read-tick"><input type="radio" name="e4q6" value="c"> c</span></label></div></div><div class="read-row"><div class="read-sentence">7. There's a garden.</div><div class="read-options"><label class="read-opt"><span class="read-emoji">🌳</span><span class="read-opt-label">garden</span><span class="read-tick"><input type="radio" name="e4q7" value="a"> a</span></label><label class="read-opt"><span class="read-emoji">⛩️</span><span class="read-opt-label">gate</span><span class="read-tick"><input type="radio" name="e4q7" value="b"> b</span></label><label class="read-opt"><span class="read-emoji">🐐</span><span class="read-opt-label">goat</span><span class="read-tick"><input type="radio" name="e4q7" value="c"> c</span></label></div></div></div>
+    </div>
+
+    <div class="ex-box">
+      <h3>5. Look and write. There is one example.</h3>
+      <div class="wordbank">
+        <h3>Word bank:</h3>
+        <div class="words">
+          <span class="wordchip">book</span>
+          <span class="wordchip">chips</span>
+          <span class="wordchip">door</span>
+          <span class="wordchip">hair</span>
+          <span class="wordchip">ball</span>
+          <span class="wordchip">garden</span>
+          <span class="wordchip">dog</span>
+          <span class="wordchip">bell</span>
+        </div>
+      </div>
+      <div class="write-grid">
+        <div class="write-item">
+          <span class="icon">🏀</span>
+          <div class="prompt">① This is a ______.</div>
+          <input type="text" name="e5q1" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🏀</span>
+          <div class="prompt">② I have a ______.</div>
+          <input type="text" name="e5q2" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🍟</span>
+          <div class="prompt">③ I like ______.</div>
+          <input type="text" name="e5q3" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">✏️</span>
+          <div class="prompt">④ It's a red ______.</div>
+          <input type="text" name="e5q4" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🌳</span>
+          <div class="prompt">⑤ There's a ______.</div>
+          <input type="text" name="e5q5" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">👋</span>
+          <div class="prompt">⑥ Touch your ______.</div>
+          <input type="text" name="e5q6" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">👜</span>
+          <div class="prompt">⑦ This is my ______.</div>
+          <input type="text" name="e5q7" maxlength="20">
+        </div>
+        <div class="write-item">
+          <span class="icon">🚪</span>
+          <div class="prompt">⑧ This is a ______.</div>
+          <input type="text" name="e5q8" maxlength="20">
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-box">
+      <h3>6. Write. There is one example.</h3>
+      <div class="scramble-grid">
+        <div class="scramble-item">
+          <span class="icon">📖</span>
+          <div class="scrambled">① o-k-b-o</div>
+          <div>Book</div>
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🚲</span>
+          <div class="scrambled">② b-i-k-e</div>
+          <input type="text" name="e6q2" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🐱</span>
+          <div class="scrambled">③ c-a-t</div>
+          <input type="text" name="e6q3" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">🐶</span>
+          <div class="scrambled">④ d-o-g</div>
+          <input type="text" name="e6q4" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">👋</span>
+          <div class="scrambled">⑤ h-a-n-d</div>
+          <input type="text" name="e6q5" maxlength="20">
+        </div>
+        <div class="scramble-item">
+          <span class="icon">👩</span>
+          <div class="scrambled">⑥ h-a-i-r</div>
+          <input type="text" name="e6q6" maxlength="20">
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button class="submit-btn" onclick="submitExam(5)">Nộp bài & Xem điểm</button>
+    </div>
+    <div class="end-note">... The end ...</div>
+  </div>
+
+  <!-- ==================== RESULT ==================== -->
+  <div id="result-box" class="result">
+    <h2 style="font-size:24px; color:#2c3e50; margin-bottom:10px;">KẾT QUẢ</h2>
+    <div class="score-big" id="score-display">0 / 0</div>
+    <div class="score-msg" id="score-msg">Bạn đã hoàn thành bài kiểm tra!</div>
+    <div class="detail-list" id="detail-list"></div>
+    <button class="btn-retry" onclick="resetResult()">Làm lại bài khác</button>
+  </div>
+
+</div>
+
+<script>
+  // Đáp án cho từng bộ đề (1-5). Mỗi bộ có 34 câu (Ex1:8, Ex2:8, Ex3:7, Ex4:7, Ex5:8, Ex6:5)
+  const ANSWERS = {
+    1: {
+      e1q1: 'bill', e1q2: 'bike', e1q3: 'bag', e1q4: 'dog', e1q5: 'milk', e1q6: 'gate', e1q7: 'pen', e1q8: 'hand',
+      e2q1: 'ok', e2q2: 'cross', e2q3: 'cross', e2q4: 'ok', e2q5: 'ok', e2q6: 'cross', e2q7: 'ok', e2q8: 'ok',
+      e3q2: 'd', e3q3: 'm', e3q4: 'b', e3q5: 'g', e3q6: 'h', e3q7: 'h', e3q8: 'a',
+      e4q1: 'b', e4q2: 'c', e4q3: 'a', e4q4: 'c', e4q5: 'a', e4q6: 'b', e4q7: 'a',
+      e5q1: 'dog', e5q2: 'ball', e5q3: 'chips', e5q4: 'pen', e5q5: 'garden', e5q6: 'hair', e5q7: 'bag', e5q8: 'door',
+      e6q2: 'ball', e6q3: 'bike', e6q4: 'horse', e6q5: 'hand', e6q6: 'head'
+    },
+    2: {
+      e1q1: 'bill', e1q2: 'car', e1q3: 'cake', e1q4: 'chicken', e1q5: 'pencil', e1q6: 'door', e1q7: 'goat', e1q8: 'head',
+      e2q1: 'ok', e2q2: 'ok', e2q3: 'ok', e2q4: 'ok', e2q5: 'ok', e2q6: 'ok', e2q7: 'cross', e2q8: 'ok',
+      e3q2: 'b', e3q3: 'c', e3q4: 'c', e3q5: 'a', e3q6: 'b', e3q7: 'p', e3q8: 'g',
+      e4q1: 'a', e4q2: 'b', e4q3: 'c', e4q4: 'b', e4q5: 'c', e4q6: 'a', e4q7: 'b',
+      e5q1: 'dog', e5q2: 'ball', e5q3: 'chips', e5q4: 'pen', e5q5: 'garden', e5q6: 'hair', e5q7: 'bag', e5q8: 'door',
+      e6q2: 'car', e6q3: 'cat', e6q4: 'horse', e6q5: 'hand', e6q6: 'girl'
+    },
+    3: {
+      e1q1: 'bill', e1q2: 'bike', e1q3: 'cake', e1q4: 'milk', e1q5: 'pencil', e1q6: 'door', e1q7: 'goat', e1q8: 'hair',
+      e2q1: 'ok', e2q2: 'cross', e2q3: 'ok', e2q4: 'ok', e2q5: 'ok', e2q6: 'ok', e2q7: 'ok', e2q8: 'cross',
+      e3q2: 'b', e3q3: 'c', e3q4: 'c', e3q5: 'b', e3q6: 'b', e3q7: 'h', e3q8: 'h',
+      e4q1: 'c', e4q2: 'a', e4q3: 'b', e4q4: 'b', e4q5: 'a', e4q6: 'c', e4q7: 'c',
+      e5q1: 'ball', e5q2: 'ball', e5q3: 'chips', e5q4: 'pen', e5q5: 'garden', e5q6: 'hair', e5q7: 'bag', e5q8: 'door',
+      e6q2: 'bike', e6q3: 'cat', e6q4: 'dog', e6q5: 'hand', e6q6: 'hair'
+    },
+    4: {
+      e1q1: 'bill', e1q2: 'car', e1q3: 'cake', e1q4: 'fish', e1q5: 'pencil', e1q6: 'door', e1q7: 'goat', e1q8: 'head',
+      e2q1: 'ok', e2q2: 'ok', e2q3: 'ok', e2q4: 'ok', e2q5: 'ok', e2q6: 'ok', e2q7: 'cross', e2q8: 'ok',
+      e3q2: 'b', e3q3: 'c', e3q4: 'c', e3q5: 'a', e3q6: 'b', e3q7: 'p', e3q8: 'g',
+      e4q1: 'b', e4q2: 'a', e4q3: 'c', e4q4: 'a', e4q5: 'c', e4q6: 'b', e4q7: 'b',
+      e5q1: 'dog', e5q2: 'ball', e5q3: 'chips', e5q4: 'pen', e5q5: 'garden', e5q6: 'hair', e5q7: 'bag', e5q8: 'door',
+      e6q2: 'car', e6q3: 'cat', e6q4: 'horse', e6q5: 'hand', e6q6: 'girl'
+    },
+    5: {
+      e1q1: 'bill', e1q2: 'bike', e1q3: 'cake', e1q4: 'milk', e1q5: 'pencil', e1q6: 'door', e1q7: 'goat', e1q8: 'hair',
+      e2q1: 'ok', e2q2: 'cross', e2q3: 'ok', e2q4: 'ok', e2q5: 'ok', e2q6: 'ok', e2q7: 'ok', e2q8: 'cross',
+      e3q2: 'b', e3q3: 'c', e3q4: 'c', e3q5: 'b', e3q6: 'b', e3q7: 'h', e3q8: 'h',
+      e4q1: 'a', e4q2: 'c', e4q3: 'b', e4q4: 'c', e4q5: 'b', e4q6: 'a', e4q7: 'a',
+      e5q1: 'ball', e5q2: 'ball', e5q3: 'chips', e5q4: 'pen', e5q5: 'garden', e5q6: 'hair', e5q7: 'bag', e5q8: 'door',
+      e6q2: 'bike', e6q3: 'cat', e6q4: 'dog', e6q5: 'hand', e6q6: 'hair'
+    }
+  };
+
+  function showExam(n) {
+    // Ẩn tất cả exam-paper và tab
+    document.querySelectorAll('.exam-paper').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    // Hiện kết quả nếu đang mở
+    document.getElementById('result-box').classList.remove('show');
+    // Hiện đề đã chọn
+    document.getElementById('exam-' + n).classList.add('active');
+    document.querySelector('.tab-btn:nth-child(' + n + ')').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function submitExam(n) {
+    const container = document.getElementById('exam-' + n);
+    const answers = ANSWERS[n];
+    let correct = 0;
+    let total = 0;
+    const details = [];
+
+    // Duyệt qua từng câu trả lời
+    Object.keys(answers).forEach(key => {
+      total++;
+      const radios = container.querySelectorAll(`input[name="${key}"]`);
+      const textInputs = container.querySelectorAll(`input[name="${key}"]`);
+
+      let userVal = null;
+      if (radios.length > 0) {
+        const checked = container.querySelector(`input[name="${key}"]:checked`);
+        userVal = checked ? checked.value : null;
+      } else if (textInputs.length > 0) {
+        userVal = textInputs[0].value.trim().toLowerCase();
+      }
+
+      const isCorrect = userVal === answers[key];
+      if (isCorrect) correct++;
+
+      details.push({ key, userVal, correctAnswer: answers[key], isCorrect });
+    });
+
+    // Hiển thị kết quả
+    const scoreDisplay = document.getElementById('score-display');
+    const scoreMsg = document.getElementById('score-msg');
+    const detailList = document.getElementById('detail-list');
+    const resultBox = document.getElementById('result-box');
+
+    scoreDisplay.textContent = correct + ' / ' + total;
+    const pct = Math.round((correct / total) * 100);
+    scoreMsg.textContent = pct >= 80 ? 'Xuất sắc! Bạn nắm vững bài học.'
+      : pct >= 60 ? 'Kết quả khá. Bạn có thể cải thiện thêm.'
+      : 'Bạn cần ôn lại thêm. Hãy cố gắng nhé!';
+    scoreMsg.style.color = pct >= 80 ? '#27ae60' : pct >= 60 ? '#f39c12' : '#e74c3c';
+
+    detailList.innerHTML = details.map((d, i) => `
+      <div class="detail-item">
+        <span>Câu ${i + 1}</span>
+        <span class="${d.isCorrect ? 'ok' : 'wrong'}">
+          ${d.isCorrect ? 'ĐÚNG' : 'SAI (' + (d.userVal || 'chưa chọn') + ' → ' + d.correctAnswer + ')'}
+        </span>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.exam-paper').forEach(el => el.classList.remove('active'));
+    resultBox.classList.add('show');
+    window.scrollTo(0, 0);
+  }
+
+  function resetResult() {
+    document.getElementById('result-box').classList.remove('show');
+    document.querySelector('.tab-btn.active')?.click();
+  }
+</script>
+
+</body>
+</html>
